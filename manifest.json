@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "UpworkExtractor",
+  "version": "0.1.0",
+  "permissions": ["storage", "clipboardWrite", "activeTab"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.upwork.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

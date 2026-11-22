@@ -1,2 +1,2 @@
 # UpworkExtractor
-Chrome extension that turns Upwork job feeds and job pages into ready-to-paste LLM prompts for job-fit ranking and cover letters.
+UpworkExtractor is a Manifest V3 Chrome extension that reads the Upwork job listings you're already viewing and builds prompts for an LLM. On the find-work feed, it collects visible job cards and generates a prompt asking which jobs best match your profile, with reasons and red flags. On a single job page, it extracts the title and description and generates a prompt for a short, specific cover letter. Everything runs locally and on demand: the extension copies the prompt to your clipboard, and you paste it into the LLM of your choice.
