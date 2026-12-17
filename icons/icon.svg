@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17c300"/>
+      <stop offset="100%" stop-color="#0b7500"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef7ec"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge -->
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#bg)"/>
+  <!-- Subtle inner highlight -->
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"/>
+  <!-- Job card / document -->
+  <rect x="26" y="24" width="56" height="72" rx="10" fill="url(#card)"/>
+  <!-- Card lines -->
+  <rect x="36" y="38" width="36" height="7" rx="3.5" fill="#0d7a00"/>
+  <rect x="36" y="53" width="28" height="5" rx="2.5" fill="#7ab874"/>
+  <rect x="36" y="64" width="32" height="5" rx="2.5" fill="#7ab874"/>
+  <rect x="36" y="75" width="20" height="5" rx="2.5" fill="#a8d1a3"/>
+  <!-- Extraction / AI spark badge -->
+  <circle cx="88" cy="84" r="24" fill="#0f172a"/>
+  <circle cx="88" cy="84" r="21" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <!-- 4-point AI spark + arrow -->
+  <path d="M88 69 L91.8 79.2 L102 83 L91.8 86.8 L88 97 L84.2 86.8 L74 83 L84.2 79.2 Z" fill="#4ade80"/>
+</svg>

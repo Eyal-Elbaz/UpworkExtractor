@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#0f1d24"/>
+      <stop offset="100%" stop-color="#0e2918"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#14a800" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#14a800" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17c300"/>
+      <stop offset="100%" stop-color="#0b7500"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="420" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="420" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="420" rx="20" fill="url(#glow)"/>
+
+  <!-- Left: Brand + Copy -->
+  <g transform="translate(72, 92)">
+    <!-- App Icon -->
+    <rect x="0" y="0" width="76" height="76" rx="18" fill="url(#iconBg)"/>
+    <rect x="16" y="15" width="34" height="44" rx="6" fill="#ffffff"/>
+    <rect x="22" y="24" width="22" height="4.5" rx="2" fill="#0d7a00"/>
+    <rect x="22" y="33" width="17" height="3.5" rx="1.75" fill="#7ab874"/>
+    <rect x="22" y="40" width="20" height="3.5" rx="1.75" fill="#7ab874"/>
+    <circle cx="53" cy="51" r="15" fill="#0f172a"/>
+    <circle cx="53" cy="51" r="13" fill="none" stroke="#22c55e" stroke-width="2"/>
+    <path d="M53 41.5 L55.4 48 L62 50.4 L55.4 52.8 L53 59.3 L50.6 52.8 L44 50.4 L50.6 48 Z" fill="#4ade80"/>
+
+    <!-- Title -->
+    <text x="98" y="36" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">UpworkExtractor</text>
+    <text x="100" y="68" fill="#94a3b8" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="18" font-weight="500">Visible Upwork Job Cards → Ready-to-Paste LLM Prompts</text>
+
+    <!-- Pills -->
+    <g transform="translate(0, 112)">
+      <rect x="0" y="0" width="128" height="34" rx="17" fill="#14a800" fill-opacity="0.16" stroke="#22c55e" stroke-opacity="0.4"/>
+      <text x="64" y="22" text-anchor="middle" fill="#86efac" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Manifest V3</text>
+
+      <rect x="142" y="0" width="136" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="210" y="22" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Zero API Calls</text>
+
+      <rect x="292" y="0" width="160" height="34" rx="17" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="372" y="22" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600">Read-Only &amp; Local</text>
+    </g>
+
+    <text x="0" y="190" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="14">No crawling • No auto-scroll • No auto-submit • Clipboard-first workflow</text>
+  </g>
+
+  <!-- Right: Stylized Flow Cards -->
+  <g transform="translate(740, 68)">
+    <!-- Job Card 1 -->
+    <rect x="0" y="18" width="210" height="114" rx="14" fill="#111c2d" stroke="#24344d" stroke-width="1.5"/>
+    <rect x="16" y="34" width="120" height="10" rx="5" fill="#e2e8f0"/>
+    <rect x="16" y="54" width="174" height="7" rx="3.5" fill="#475569"/>
+    <rect x="16" y="68" width="146" height="7" rx="3.5" fill="#475569"/>
+    <rect x="16" y="94" width="54" height="20" rx="10" fill="#14a800" fill-opacity="0.22"/>
+    <text x="43" y="108" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">$45/hr</text>
+    <rect x="78" y="94" width="66" height="20" rx="10" fill="#1e293b"/>
+    <text x="111" y="108" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">Verified</text>
+
+    <!-- Job Card 2 -->
+    <rect x="18" y="152" width="210" height="114" rx="14" fill="#111c2d" stroke="#24344d" stroke-width="1.5"/>
+    <rect x="34" y="168" width="136" height="10" rx="5" fill="#e2e8f0"/>
+    <rect x="34" y="188" width="166" height="7" rx="3.5" fill="#475569"/>
+    <rect x="34" y="202" width="128" height="7" rx="3.5" fill="#475569"/>
+    <rect x="34" y="228" width="64" height="20" rx="10" fill="#14a800" fill-opacity="0.22"/>
+    <text x="66" y="242" text-anchor="middle" fill="#4ade80" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">★ 5.0</text>
+    <rect x="106" y="228" width="76" height="20" rx="10" fill="#1e293b"/>
+    <text x="144" y="242" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600">&lt; 5 proposals</text>
+
+    <!-- Flow Arrow -->
+    <path d="M 235 142 L 285 142" stroke="url(#arrowGrad)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 277 134 L 287 142 L 277 150" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Output Prompt Card -->
+    <rect x="300" y="42" width="184" height="200" rx="16" fill="#0d1b14" stroke="#22c55e" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="332" cy="74" r="14" fill="#14a800" fill-opacity="0.22"/>
+    <path d="M332 65 L334.4 71.2 L340.6 73.6 L334.4 76 L332 82.2 L329.6 76 L323.4 73.6 L329.6 71.2 Z" fill="#4ade80"/>
+    <text x="354" y="79" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="13" font-weight="700">LLM Prompt</text>
+
+    <rect x="318" y="104" width="148" height="8" rx="4" fill="#22c55e" fill-opacity="0.45"/>
+    <rect x="318" y="122" width="132" height="7" rx="3.5" fill="#334155"/>
+    <rect x="318" y="136" width="144" height="7" rx="3.5" fill="#334155"/>
+    <rect x="318" y="150" width="110" height="7" rx="3.5" fill="#334155"/>
+    <rect x="318" y="172" width="148" height="8" rx="4" fill="#22c55e" fill-opacity="0.35"/>
+    <rect x="318" y="190" width="120" height="7" rx="3.5" fill="#334155"/>
+
+    <rect x="318" y="210" width="148" height="20" rx="6" fill="#14a800"/>
+    <text x="392" y="224" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">Copied to Clipboard ✓</text>
+  </g>
+</svg>

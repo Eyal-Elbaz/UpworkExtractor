@@ -1,0 +1,13 @@
+# Local AI / editor state
+.commandcode/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs & env
+*.log
+.env
+.env.*

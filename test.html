@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UpworkExtractor test</title>
+  <style>
+    body { font-family: monospace; padding: 16px; }
+    .pass { color: #1a7f37; }
+    .fail { color: #cf222e; font-weight: bold; }
+    #host { display: none; }
+  </style>
+</head>
+<body>
+  <h2>UpworkExtractor tests</h2>
+  <p>Serve over http (python -m http.server) and open http://localhost:8000/test.html. Fetching fixtures does not work from file://.</p>
+  <div id="host"></div>
+  <pre id="results"></pre>
+  <script src="content.js"></script>
+  <script>
+    // Prints one PASS/FAIL line per check
+    function report(name, ok) {
+      const line = document.createElement("div");
+      line.className = ok ? "pass" : "fail";
+      line.textContent = (ok ? "PASS" : "FAIL") + ": " + name;
+      document.body.appendChild(line);
+      console.assert(ok, name);
+    }
+
+    // Loads a fixture file into the hidden host element
+    async function loadFixture(path) {
+      const html = await (await fetch(path)).text();
+      document.getElementById("host").innerHTML = html;
+    }
+
+    (async () => {
+      await loadFixture("fixtures/feed-card.html");
+      const feedResult = window.__upworkExtractor.extractFeed();
+      const jobs = Array.isArray(feedResult) ? feedResult : (feedResult.jobs || []);
+      console.table(jobs);
+      document.getElementById("results").textContent = JSON.stringify(jobs, null, 2);
+      const j = jobs[0] || {};
+      report("title", j.title === "Linux Server Update and Security");
+      report("url has no query", /\/jobs\/Linux-Server-Update-and-Security_~012345678901234567890\/$/.test(j.url));
+      report("proposals", j.proposals === "20 to 50");
+      report("budget", j.budget === "Hourly: $20-$40");
+      report("level", j.level === "Intermediate");
+      report("skills count", Array.isArray(j.skills) && j.skills.length === 4);
+      report("paymentVerified", j.paymentVerified === true);
+      report("clientRating", j.clientRating === "5.0");
+      report("clientCountry", j.clientCountry === "Hong Kong");
+
+      // Same card without a rating element: country must still be found
+      document.querySelector('[data-test="rating-minimal"]').remove();
+      const noRatingResult = window.__upworkExtractor.extractFeed();
+      const noRatingJobs = Array.isArray(noRatingResult) ? noRatingResult : (noRatingResult.jobs || []);
+      const noRating = noRatingJobs[0] || {};
+      report("country without rating", noRating.clientCountry === "Hong Kong");
+      report("empty rating when missing", noRating.clientRating === "");
+
+      // Synthetic job page
+      await loadFixture("fixtures/job-page.html");
+      const job = window.__upworkExtractor.extractJob();
+      report("job title", job.title === "Senior Linux Administrator");
+      report("job description found", job.description.length > 20 && job.descriptionIsFallback === false);
+      report("job skills", job.skills.length === 3);
+    })();
+  </script>
+</body>
+</html>

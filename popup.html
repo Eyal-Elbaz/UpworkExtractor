@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UpworkExtractor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" class="brand-icon" width="24" height="24">
+      <div>
+        <h1>UpworkExtractor</h1>
+        <p class="subtitle">Local DOM → LLM prompt builder</p>
+      </div>
+    </div>
+    <span class="badge" title="No crawling, no auto-submit, no external API calls">Read-only</span>
+  </header>
+
+  <main class="main">
+    <section class="field">
+      <div class="label-row">
+        <label for="profile">My profile &amp; skills</label>
+        <span id="saveHint" class="save-hint">Saved</span>
+      </div>
+      <textarea id="profile" rows="5" dir="auto" placeholder="e.g. Senior Linux/DevOps engineer with 6+ years in AWS, Docker, Terraform, and CI/CD..."></textarea>
+    </section>
+
+    <details id="options" class="options-card">
+      <summary>
+        <span>Prompt &amp; filter options</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="options-body">
+        <div class="opt-grid">
+          <div class="opt-row">
+            <label for="topN">Top N picks</label>
+            <input type="number" id="topN" min="1" value="5">
+          </div>
+          <div class="opt-row">
+            <label for="minClientRating">Min rating (0–5)</label>
+            <input type="number" id="minClientRating" min="0" max="5" step="0.1" value="0">
+          </div>
+        </div>
+        <div class="opt-row opt-check">
+          <label class="checkbox-label">
+            <input type="checkbox" id="requirePaymentVerified">
+            <span>Require payment verified</span>
+          </label>
+        </div>
+        <div class="opt-grid">
+          <div class="opt-row">
+            <label for="tone">Cover letter tone</label>
+            <input type="text" id="tone" value="professional but friendly">
+          </div>
+          <div class="opt-row">
+            <label for="maxWords">Max words</label>
+            <input type="number" id="maxWords" min="50" value="150">
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="buttons">
+      <button id="feedBtn" class="btn btn-primary" type="button">
+        <span class="btn-title">Feed → What fits me?</span>
+        <span class="btn-sub">Rank visible job cards</span>
+      </button>
+      <button id="jobBtn" class="btn btn-secondary" type="button">
+        <span class="btn-title">Job → Cover letter</span>
+        <span class="btn-sub">Draft from open job</span>
+      </button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="previewWrap" class="preview-wrap" hidden>
+      <div class="preview-header">
+        <span>Output preview</span>
+        <button id="copyAgainBtn" class="copy-btn" type="button" title="Copy last generated prompt">Copy again</button>
+      </div>
+      <pre id="preview" class="preview"></pre>
+    </section>
+  </main>
+
+  <script src="prompts.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
